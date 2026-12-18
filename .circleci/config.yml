@@ -53,7 +53,7 @@ jhugenversion: &jhugenversion
     echo "export JHUGEN_VERSION=$JHUGEN_VERSION" >> $BASH_ENV
 
 
-version: 2
+version: 2.1
 jobs:
   checkout:
     <<: *env
@@ -1504,7 +1504,7 @@ jobs:
       - run: exit $(cat reference_check/exit_status)
 
 workflows:
-  version: 2
+  version: 2.1
   all-tests:
     jobs:
       - checkout
