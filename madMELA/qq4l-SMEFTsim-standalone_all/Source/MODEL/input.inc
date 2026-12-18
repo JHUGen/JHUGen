@@ -1,1 +1,0 @@
-../../../libSMEFTSIM/input.inc
