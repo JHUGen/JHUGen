@@ -24,12 +24,12 @@
 Manual for the JHU generator and MELA package
 }
 \author{I. Anderson, S. Bolognesi, F. Caola, J. Davis, Y. Gao, A. V. Gritsan, L. S. Mandacaru Guerra, Z. Guo, Z. Huang, L. Kang, S. Kyriacou, C. B. Martin, T. Martini, K. Melnikov, 
-R. Pan, M. Panagiotou, R. Rontsch, J. Roskes, U. Sarica, M. Schulze, M. V. Srivastav, N. V. Tran, A. Whitbeck, M. Xiao, Y. Zhou}
+R. Pan, M. Panagiotou, N. Pinto, R. Rontsch, J. Roskes, U. Sarica, M. Schulze, M. V. Srivastav, N. V. Tran, A. Whitbeck, M. Xiao, Y. Zhou}
 \maketitle
 \begin{center}
 \small
 For simulation, reweighting, and analysis of resonances produced at hadron colliders \\
-(version v7.6.0, release date July 31, 2026) \\
+(version v7.7.0, release date December 23, 2026) \\
 \normalsize
 \end{center}
 
@@ -282,7 +282,16 @@ Similar to the case of $\mathcal{L}_\mathrm{hvv}$, not all coefficients in Eqs.~
 are independent in the effective field theory framework, and we discuss their dependence in the next subsection. 
 Moreover, additional anomalous triple and quartic contributions, the $\lambda_{\gamma,Z}, \tilde \lambda_{\gamma,Z}$ 
 terms in Ref.~\cite{Falkowski:2001958,deFlorian:2016spz}, can arise. 
-These additional terms are unrelated to any of the $H$ boson contributions, and therefore, we do not consider them here. 
+There are 2 such terms: $\lambda_z$ and $\tilde{\lambda}_z$. One of these,
+$\lambda_z$, maps to the Warsaw basis coupling $C_W$, and is implemented in the generator.
+Since one can match to the Madgraph matrix-element for $C_W$, $C_W$ is directly modelled,
+rather than $\lambda_Z$, which is mapped as
+\begin{eqnarray}
+  \lambda_z = - \frac{v^2}{\Lambda^2} \frac{3g}{2} C_W
+  \label{eq:cW}.
+\end{eqnarray}
+  
+% These additional terms are unrelated to any of the $H$ boson contributions, and therefore, we do not consider them here. 
 \\
 
 Enforcing linear relations for the dependent coefficients [8] allows a unique relationship based on a minimal set of
@@ -1551,6 +1560,17 @@ This would correspond to SM Zll couplings, and SM Z couplings to right handed qu
 up-type quarks in production is shifted by 0.1 and SM Z coupling to right-handed top quarks is shifted by 0.2 . Again in this example, since the other Zff couplings are not set, they are set to 0 in the matrix element calculation. Please also note that applying a shift to the up-type quarks and the top quark will result in the SM Z coupling to the top quark being shifted twice.
 
 \section{Release notes}
+\noindent
+In going from \verb|v7.6.0| to \verb|v7.7.0| (December 23, 2026), the updates are as follows:
+\begin{itemize}
+  \item Introduced $C_W$, a missing triple- and quartic-gauge coupling outside of the Higgs sector into the MCFM matrix element.
+  \item Added optional flags to turn on and off ZZ-induced production in electroweak processes for MCFM
+  \item Added ProdP and ProdP options within JHUGenMELA for MCFM electroweak processes, where the other side is kept to the SM
+  \item Added fixes for JHUGenLexicon in conjunction with the triple- and quartic-gauge couplings
+  \item Added the W-coupling relationship to JHUGenLexicon when $\delta_v=0$ to reflect the change in the W mass when keeping SMEFT relations
+  \item Added the Madgraph EW process matrix-element set for a variety of different SMEFT couplings in the electroweak sector
+  \item Fixed a possible bug in \verb|TUtil::computePDF| on including the top quark in the PDF computation
+\end{itemize}
 \noindent
 In going from \verb|v7.5.7| to \verb|v7.6.0| (July 31, 2026) the updates are as follows:
 \begin{itemize}

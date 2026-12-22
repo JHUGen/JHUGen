@@ -22,11 +22,11 @@ ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
       DOUBLE PRECISION NF
       PARAMETER(NF=0)
 
-      DOUBLE PRECISION MDL_MZ,MDL_MW,MDL_MT,MDL_MB,MDL_MH,MDL_MW1
+      DOUBLE PRECISION MDL_MZ,MDL_MW,MDL_MT,MDL_MH,MDL_MW1
      $ ,MDL_MZ1,MDL_ME,MDL_MMU,MDL_MTA,MDL_MH1,MDL_MS,MDL_MD,MDL_MU
      $ ,MDL_MC,MDL_MT1
 
-      COMMON/MAD_MASSES/ MDL_MZ,MDL_MW,MDL_MT,MDL_MB,MDL_MH,MDL_MW1
+      COMMON/MAD_MASSES/ MDL_MZ,MDL_MW,MDL_MT,MDL_MH,MDL_MW1
      $ ,MDL_MZ1,MDL_ME,MDL_MMU,MDL_MTA,MDL_MH1,MDL_MS,MDL_MD,MDL_MU
      $ ,MDL_MC,MDL_MT1
 
@@ -57,7 +57,9 @@ if __name__ == "__main__":
     areas_to_cd_into = {}
     for name, area in areas_to_merge.items():
         areas_to_cd_into[name] = str(os.path.abspath(area)) + "/SubProcesses"
-    
+        #the makefiles write their libraries here, but git does not keep empty directories
+        # os.makedirs(os.path.abspath(area) + "/lib", exist_ok=True)
+
     coupling_files_to_access = {}
     for name in areas_to_merge.keys():
         coupling_files_to_access[name] = PWD + "/archive/" + name + "_coupl.inc" 

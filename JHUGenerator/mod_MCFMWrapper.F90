@@ -114,7 +114,9 @@ integer, parameter :: &
    gATQGC_dAAWpWm=9, &
    gATQGC_dZAWpWm=10, &
    gATQGC_dZZWpWm=11, &
-   SIZE_ATQGC=11
+   gAlpha_SMEW=12, &
+   gCW=13, &
+   SIZE_ATQGC=13
 
 
 contains
@@ -453,6 +455,7 @@ subroutine Init_MCFMCommon_spinzerohiggs_anomcoupl( &
    ! MCFM declarations: Needs to be a verbatim copy of spinzerohiggs_anomcoupl.f
    integer AllowAnomalousCouplings
    integer distinguish_HWWcouplings
+   logical EW_ZZH_prod_flag
    integer AnomalCouplPR
    integer AnomalCouplDK
    integer channeltoggle_stu ! 0, 1, 2 for s, t+u and s+t+u
@@ -552,12 +555,13 @@ subroutine Init_MCFMCommon_spinzerohiggs_anomcoupl( &
    double complex dV_A,dP_A,dM_A,dFour_A
    double complex dV_Z,dP_Z,dM_Z,dFour_Z
    double complex dZZWpWm,dZAWpWm,dAAWpWm
-
+   double complex alpha_SMEW,cW
 
 
    common/spinzerohiggs_anomcoupl/     &
      AllowAnomalousCouplings,     &
      distinguish_HWWcouplings,     &
+     EW_ZZH_prod_flag,     &
      AnomalCouplPR,AnomalCouplDK,     &
      channeltoggle_stu,vvhvvtoggle_vbfvh,     &
      cz_q1sq,cz_q2sq,cz_q12sq,     &
@@ -651,12 +655,14 @@ subroutine Init_MCFMCommon_spinzerohiggs_anomcoupl( &
 
      dV_A,dP_A,dM_A,dFour_A,                                  &
      dV_Z,dP_Z,dM_Z,dFour_Z,                                  &
-     dZZWpWm,dZAWpWm,dAAWpWm
+     dZZWpWm,dZAWpWm,dAAWpWm,     &
+     alpha_SMEW,cW
 
 
    ! Begin assignments
    AllowAnomalousCouplings = 1
    distinguish_HWWcouplings = separateWWZZcouplings
+   EW_ZZH_prod_flag=.true.
    AnomalCouplPR=1
    AnomalCouplDK=1
    channeltoggle_stu=2 ! s=0/t+u=1/s+t+u=2
@@ -1073,6 +1079,8 @@ subroutine Init_MCFMCommon_spinzerohiggs_anomcoupl( &
    dZZWpWm = aTQGCcoupl(gATQGC_dZZWpWm)
    dZAWpWm = aTQGCcoupl(gATQGC_dZAWpWm)
    dAAWpWm = aTQGCcoupl(gATQGC_dAAWpWm)
+   alpha_SMEW = aTQGCcoupl(gAlpha_SMEW)
+   cW = aTQGCcoupl(gCW)
 !   /***** END aTQGC *****/
 
    return
@@ -1751,6 +1759,8 @@ subroutine GetATQGCCouplings(coupl)
 
    coupl(gATQGC_dFourA) = dFour_A
    coupl(gATQGC_dFourZ) = dFour_Z
+   coupl(gAlpha_SMEW) = (1d0,0d0)
+   coupl(gCW) = (0d0,0d0)
 end subroutine
 
 subroutine GetEWInputs(Gf_inp_in,aemmz_inp_in,xw_inp_in,wmass_inp_in,zmass_inp_in)
