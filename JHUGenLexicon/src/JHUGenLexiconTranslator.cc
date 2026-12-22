@@ -59,18 +59,6 @@ void JHUGenLexiconTranslator::translate(){
   // Fix output by subracting by constant vectors
   if (useMCFMAtInput){
     delta_m *= 2;
-    if (
-      ((basis_input == bAmplitude_JHUGen) || (basis_input == bEFT_JHUGen))
-      &&
-      (include_triple_quartic_gauge)
-    ){
-      voutput.at(coupl_ampjhutrip_dV_Z).first /= 2;
-      voutput.at(coupl_ampjhutrip_dV_A).first /= 2;
-      voutput.at(coupl_ampjhutrip_dP_Z).first /= 2;
-      voutput.at(coupl_ampjhutrip_dM_Z).first /= 2;
-      voutput.at(coupl_ampjhutrip_dZZWpWm).first /= 2;
-      voutput.at(coupl_ampjhutrip_dZAWpWm).first /= 2;
-    }
   }
   // Offsets for input Amplitude JHUGen
   if (basis_input == bAmplitude_JHUGen){
@@ -1843,7 +1831,7 @@ std::vector< std::pair<double, double> > JHUGenLexiconTranslator::getOrderedInpu
 // The last line dFour_Z checks and scales the output to what is expected by jhugen
 #define COUPLING_COMMAND(NAME, PREFIX, DEFVAL) \
   getValueWithDefault<std::string, std::pair<double, double>>(input_couplings, #NAME, res.at(coupl_##PREFIX##_##NAME), std::pair<double, double>(DEFVAL, 0)); \
-  if (useMCFMAtInput && (std::string(#NAME).find("ghz")!=std::string::npos || std::string(#NAME).find("ghw")!=std::string::npos)){ res.at(coupl_##PREFIX##_##NAME).first *= 2.; res.at(coupl_##PREFIX##_##NAME).second *= 2.; } \
+  if (useMCFMAtInput && (std::string(#NAME).find("ghz")!=std::string::npos || std::string(#NAME).find("ghw")!=std::string::npos || std::string(#NAME).find("ghgs")!=std::string::npos)){ res.at(coupl_##PREFIX##_##NAME).first *= 2.; res.at(coupl_##PREFIX##_##NAME).second *= 2.; } \
   if (std::string(#NAME).find("ghzgs")!=std::string::npos && std::string(#NAME).find("prime2")!=std::string::npos){ res.at(coupl_##PREFIX##_##NAME).first *= std::pow(MZ/Lambda_zgs1, 2); res.at(coupl_##PREFIX##_##NAME).second *= std::pow(MZ/Lambda_zgs1, 2); } \
   else if (std::string(#NAME).find("ghz")!=std::string::npos && std::string(#NAME).find("prime2")!=std::string::npos){ res.at(coupl_##PREFIX##_##NAME).first *= std::pow(MZ/Lambda_z1, 2); res.at(coupl_##PREFIX##_##NAME).second *= std::pow(MZ/Lambda_z1, 2); } \
   else if (std::string(#NAME).find("ghw")!=std::string::npos && std::string(#NAME).find("prime2")!=std::string::npos){ res.at(coupl_##PREFIX##_##NAME).first *= std::pow(MW/Lambda_w1, 2); res.at(coupl_##PREFIX##_##NAME).second *= std::pow(MW/Lambda_w1, 2); } \
@@ -1909,7 +1897,7 @@ void JHUGenLexiconTranslator::interpretOutputCouplings(
   double Lambda_w1; getValueWithDefault<std::string, double>(input_parameters, "Lambda_w1", Lambda_w1, DEFVAL_LAMBDA_VI);
   double Lambda_zgs1; getValueWithDefault<std::string, double>(input_parameters, "Lambda_zgs1", Lambda_zgs1, DEFVAL_LAMBDA_VI);
 #define COUPLING_COMMAND(NAME, PREFIX, DEFVAL) \
-  if (useMCFMAtOutput && (std::string(#NAME).find("ghz")!=std::string::npos || std::string(#NAME).find("ghw")!=std::string::npos)){ output_vector.at(coupl_##PREFIX##_##NAME).first /= 2.; output_vector.at(coupl_##PREFIX##_##NAME).second /= 2.; } \
+  if (useMCFMAtOutput && (std::string(#NAME).find("ghz")!=std::string::npos || std::string(#NAME).find("ghw")!=std::string::npos || std::string(#NAME).find("ghgs")!=std::string::npos)){ output_vector.at(coupl_##PREFIX##_##NAME).first /= 2.; output_vector.at(coupl_##PREFIX##_##NAME).second /= 2.; } \
   if (useMCFMAtOutput && (#NAME == "dZZWpWm")){ output_vector.at(coupl_##PREFIX##_##NAME).first *= sw/cw; } \
   if (useMCFMAtOutput && (#NAME == "dZAWpWm")){ output_vector.at(coupl_##PREFIX##_##NAME).first *= sqrt(sw/cw); } \
   if (std::string(#NAME).find("ghzgs")!=std::string::npos && std::string(#NAME).find("prime2")!=std::string::npos){ output_vector.at(coupl_##PREFIX##_##NAME).first /= std::pow(MZ/Lambda_zgs1, 2); output_vector.at(coupl_##PREFIX##_##NAME).second /= std::pow(MZ/Lambda_zgs1, 2); } \

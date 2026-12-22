@@ -1759,6 +1759,8 @@ subroutine GetATQGCCouplings(coupl)
 
    coupl(gATQGC_dFourA) = dFour_A
    coupl(gATQGC_dFourZ) = dFour_Z
+   coupl(gAlpha_SMEW) = (1d0,0d0)
+   coupl(gCW) = (0d0,0d0)
 end subroutine
 
 subroutine GetEWInputs(Gf_inp_in,aemmz_inp_in,xw_inp_in,wmass_inp_in,zmass_inp_in)

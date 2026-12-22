@@ -128,9 +128,7 @@ jobs:
           name: compile mela
           command: |
             cd JHUGenMELA/MELA/
-            sed -i '/[ ]*wget/ s/$/ --no-check-certificate/' downloadNNPDF.sh
             ./setup.sh nopython
-            sed -i 's/ --no-check-certificate//' downloadNNPDF.sh 
             eval $(./setup.sh env)
       - run:
           name: compile generator with linkMELA=Yes
@@ -200,9 +198,7 @@ jobs:
           name: compile mela
           command: |
             cd JHUGenMELA/MELA/
-            sed -i '/[ ]*wget/ s/$/ --no-check-certificate/' downloadNNPDF.sh
             ./setup.sh nopython
-            sed -i 's/ --no-check-certificate//' downloadNNPDF.sh 
             eval $(./setup.sh env)
       - run:
           name: compile generator with linkMELA=Yes
