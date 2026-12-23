@@ -201,7 +201,12 @@ void JHUGenLexiconTranslator::translate(){
         voutput.at(coupl_eftjhutrip_dAAWpWm).first = 1.0;
       }
       else{
-	voutput.at(coupl_eftjhu_ghz1).first += 2;	
+	      voutput.at(coupl_eftjhu_ghz1).first += 2.0;	
+      }
+    }
+    if (basis_output == bHiggsBasis){
+      if (!custodial_symmetry){
+        voutput.at(coupl_hbasis_dCw).first += 4.0 * delta_m; // This matches Rosetta Formulation
       }
     }
     if (basis_output == bWarsawBasis){
@@ -253,22 +258,26 @@ void JHUGenLexiconTranslator::translate(){
     }
     else{
       if (basis_output == bHiggsBasis){
-	if(include_triple_quartic_gauge){
-	  voutput.at(coupl_hbasistrip_dCz).first += (vev_lam)*-3.0*delta_v;
-	  voutput.at(coupl_hbasistrip_dCw).first += (vev_lam)*-(sw)/(cw-sw) *delta_v;
-	  voutput.at(coupl_hbasistrip_Czbx).first += (vev_lam)*4.0*(sw)/(2.0*pow(e,2))*delta_v;
-	  voutput.at(coupl_hbasistrip_Cwbx).first += (vev_lam)*(pow(MW,2)*sw)/(2.0*pow(e,2)*pow(MZ,2)*(1-2.0*sw))*delta_v;
-	  voutput.at(coupl_hbasistrip_Cabx).first += (vev_lam)*-(4.0*cw*sw)/(pow(e,2)*(cw-sw)) *delta_v;
-	  voutput.at(coupl_hbasistrip_dKz).first += (vev_lam)*4.0/(16.0*sw-8.0) * delta_v;
-	  voutput.at(coupl_hbasistrip_dg1z).first += (vev_lam)*-4.0/(4.0-8.0*sw) * delta_v;
-	}
-	else{
-	  voutput.at(coupl_hbasis_dCz).first +=(vev_lam)* -3.0*delta_v;
-          voutput.at(coupl_hbasis_dCw).first +=(vev_lam)* -(sw)/(cw-sw) *delta_v;
+        if(include_triple_quartic_gauge){
+          voutput.at(coupl_hbasistrip_dCz).first += (vev_lam)*-3.0*delta_v;
+          // voutput.at(coupl_hbasistrip_dCw).first += (vev_lam)*-(sw)/(cw-sw) *delta_v;
+          voutput.at(coupl_hbasistrip_dCw).first +=(vev_lam)* -(12.0*cw+4.0*sw)/(4.0*(cw-sw)) *delta_v;
+          voutput.at(coupl_hbasistrip_Czbx).first += (vev_lam)*4.0*(sw)/(2.0*pow(e,2))*delta_v;
+          // voutput.at(coupl_hbasistrip_Cwbx).first += (vev_lam)*(pow(MW,2)*sw)/(2.0*pow(e,2)*pow(MZ,2)*(1-2.0*sw))*delta_v;
+          voutput.at(coupl_hbasistrip_Cwbx).first += (vev_lam)*(pow(MW,2)*sw)/(2.0*pow(e,2)*pow(MZ,2)*(cw-sw))*delta_v*4.0;
+          voutput.at(coupl_hbasistrip_Cabx).first += (vev_lam)*(4.0*cw*sw)/(pow(e,2)*(cw-sw)) *delta_v; // switched sign to match Rosetta
+          voutput.at(coupl_hbasistrip_dKz).first += (vev_lam)*4.0/(16.0*sw-8.0) * delta_v;
+          voutput.at(coupl_hbasistrip_dg1z).first += (vev_lam)*-4.0/(4.0-8.0*sw) * delta_v;
+        }
+        else{
+          voutput.at(coupl_hbasis_dCz).first +=(vev_lam)* -3.0*delta_v;
+          // voutput.at(coupl_hbasis_dCw).first +=(vev_lam)* -(sw)/(cw-sw) *delta_v;
+          voutput.at(coupl_hbasis_dCw).first +=(vev_lam)* -(12.0*cw+4.0*sw)/(4.0*(cw-sw)) *delta_v;
           voutput.at(coupl_hbasis_Czbx).first +=(vev_lam)* 4.0*(sw)/(2.0*pow(e,2))*delta_v;
-  	  voutput.at(coupl_hbasis_Cwbx).first +=(vev_lam)* (pow(MW,2)*sw)/(2.0*pow(e,2)*pow(MZ,2)*(1-2.0*sw))*delta_v;
-          voutput.at(coupl_hbasis_Cabx).first +=(vev_lam)* -(4.0*cw*sw)/(pow(e,2)*(cw-sw)) *delta_v;
-	}
+          // voutput.at(coupl_hbasis_Cwbx).first +=(vev_lam)* (pow(MW,2)*sw)/(2.0*pow(e,2)*pow(MZ,2)*(1-2.0*sw))*delta_v;
+          voutput.at(coupl_hbasis_Cwbx).first += (vev_lam)*(pow(MW,2)*sw)/(2.0*pow(e,2)*pow(MZ,2)*(cw-sw))*delta_v*4.0;
+          voutput.at(coupl_hbasis_Cabx).first +=(vev_lam)*(4.0*cw*sw)/(pow(e,2)*(cw-sw)) *delta_v; // switched sign to match Rosetta
+        }
       }
       if (basis_output ==bEFT_HiggsBasis){
         if(include_triple_quartic_gauge){
@@ -367,7 +376,6 @@ void JHUGenLexiconTranslator::translate(){
         tempoutput.at(coupl_ampjhutripnc_ghz1) = voutput.at(coupl_ampjhutrip_ghz1);
         tempoutput.at(coupl_ampjhutripnc_ghz1_prime2) = voutput.at(coupl_ampjhutrip_ghz1_prime2);
         tempoutput.at(coupl_ampjhutripnc_ghz2) = voutput.at(coupl_ampjhutrip_ghz2);
-        tempoutput.at(coupl_ampjhutripnc_ghz4) = voutput.at(coupl_ampjhutrip_ghz4);
         tempoutput.at(coupl_ampjhutripnc_ghz4) = voutput.at(coupl_ampjhutrip_ghz4);
         tempoutput.at(coupl_ampjhutripnc_ghzgs1_prime2) = voutput.at(coupl_ampjhutrip_ghzgs1_prime2);
         tempoutput.at(coupl_ampjhutripnc_ghzgs2) = voutput.at(coupl_ampjhutrip_ghzgs2);
@@ -741,7 +749,7 @@ std::vector<std::vector<double>> JHUGenLexiconTranslator::getTranslationMatrix(
         res[coupl_efthbasis_Caa][coupl_eftjhu_ghgsgs2] = -(2/pow(e,2));
         res[coupl_efthbasis_tCaa][coupl_eftjhu_ghgsgs4] = -(2/pow(e,2));
         res[coupl_efthbasis_Cgg][coupl_eftjhu_ghg2] = -2.0/1.0;
-        res[coupl_efthbasis_tCgg][coupl_eftjhu_ghg4] = -2/1.0;
+        res[coupl_efthbasis_tCgg][coupl_eftjhu_ghg4] = -2.0/1.0;
       }
     }
     else if (basis_output == bWarsawBasis){
@@ -749,7 +757,8 @@ std::vector<std::vector<double>> JHUGenLexiconTranslator::getTranslationMatrix(
         res.assign(nWarsawBasis_CouplingTypes, std::vector<double>(nEFT_JHUGen_CouplingTypes, 0));
         res[coupl_warsaw_cHbx][coupl_eftjhu_ghz1]=(1.0/vev_lam)*1.0/2.0;
         res[coupl_warsaw_cHbx][coupl_eftjhu_ghz2]=(1.0/vev_lam)*-(2.0*cw*sw)/(cw-sw);
-        res[coupl_warsaw_cHbx][coupl_eftjhu_ghz1_prime2]=(1.0/vev_lam)*(3.0*(cw-sw))/(2.0*(cw-sw));
+        // res[coupl_warsaw_cHbx][coupl_eftjhu_ghz1_prime2]=(1.0/vev_lam)*(3.0*(cw-sw))/(2.0*(cw-sw));
+	      res[coupl_warsaw_cHbx][coupl_eftjhu_ghz1_prime2]=(1.0/vev_lam)*(-3.0*cw+sw)/(2.0*(sw-cw));
         res[coupl_warsaw_cHbx][coupl_eftjhu_ghzgs2]=(1.0/vev_lam)*2.0*sqrt(cw)*sqrt(sw);
         res[coupl_warsaw_cHbx][coupl_eftjhu_ghgsgs2]=(1.0/vev_lam)*(2.0*cw*sw)/(cw-sw);
         res[coupl_warsaw_cHG][coupl_eftjhu_ghg2]=(1.0/vev_lam)*-1.0/(2.0);
@@ -780,8 +789,8 @@ std::vector<std::vector<double>> JHUGenLexiconTranslator::getTranslationMatrix(
       else{
 	res.assign(nWarsawBasis_CouplingTypes, std::vector<double>(nEFT_JHUGen_CouplingTypes, 0));
         res[coupl_warsaw_cHbx][coupl_eftjhu_ghz1]=(1.0/vev_lam)*1.0/2.0;
-	res[coupl_warsaw_cHbx][coupl_eftjhu_ghz1_prime2]=(1.0/vev_lam)*(-3.0*cw+sw)/(2.0*(sw-cw));
         res[coupl_warsaw_cHbx][coupl_eftjhu_ghz2]=(1.0/vev_lam)*(-2.0*cw*sw)/(cw-sw);
+	res[coupl_warsaw_cHbx][coupl_eftjhu_ghz1_prime2]=(1.0/vev_lam)*(-3.0*cw+sw)/(2.0*(sw-cw));
         res[coupl_warsaw_cHbx][coupl_eftjhu_ghzgs2]=(1.0/vev_lam)*(2.0*sqrt(sw)*sqrt(cw));
         res[coupl_warsaw_cHbx][coupl_eftjhu_ghgsgs2]=(1.0/vev_lam)*(2.0*cw*sw)/(cw-sw);
         res[coupl_warsaw_cHG][coupl_eftjhu_ghg2]=(1.0/vev_lam)*-1.0/2.0;
@@ -1179,22 +1188,27 @@ std::vector<std::vector<double>> JHUGenLexiconTranslator::getTranslationMatrix(
         if (include_triple_quartic_gauge){
           res.assign(nHiggsBasis_Include_Triple_CouplingTypes, std::vector<double>(nWarsawBasis_CouplingTypes, 0));
           res[coupl_hbasistrip_dCz][coupl_warsaw_cHbx]=(vev_lam)*1.0;
-          res[coupl_hbasistrip_dCz][coupl_warsaw_cHWB]=(vev_lam)*3.0*pow(e,2)/sw;
+          res[coupl_hbasistrip_dCz][coupl_warsaw_cHWB]=(vev_lam)*3.0*sqrt(cw)/sqrt(sw);
           res[coupl_hbasistrip_dCz][coupl_warsaw_cHD]=(vev_lam)*(-(1.0/4.0)+(3.0*cw)/(4.0*sw));
           res[coupl_hbasistrip_Czz][coupl_warsaw_cHW]=(vev_lam)*(4.0*pow(cw,2)*sw)/pow(e,2);
           res[coupl_hbasistrip_Czz][coupl_warsaw_cHWB]=(vev_lam)*(4.0*pow(cw,3.0/2.0)*pow(sw,3.0/2.0))/pow(e,2);
           res[coupl_hbasistrip_Czz][coupl_warsaw_cHB]=(vev_lam)*(4.0*pow(sw,2)*cw)/pow(e,2);
-          res[coupl_hbasistrip_Czbx][coupl_warsaw_cHWB]=(vev_lam)*-2.0;
+          // res[coupl_hbasistrip_Czbx][coupl_warsaw_cHWB]=(vev_lam)*-2.0;
+          res[coupl_hbasis_Czbx][coupl_warsaw_cHWB]=(vev_lam)*-2.0*(sqrt(sw*cw)/(pow(e,2)));
           res[coupl_hbasistrip_Czbx][coupl_warsaw_cHD]=(vev_lam)*(sw-cw)/(2.0*pow(e,2));
           res[coupl_hbasistrip_tCzz][coupl_warsaw_tcHB]=(vev_lam)*(4.0*cw*pow(sw,2))/pow(e,2);
           res[coupl_hbasistrip_tCzz][coupl_warsaw_tcHW]=(vev_lam)*(4.0*pow(cw,2)*sw)/pow(e,2);
           res[coupl_hbasistrip_tCzz][coupl_warsaw_tcHWB]=(vev_lam)*(4.0*pow(cw,3.0/2.0)*pow(sw,3.0/2.0))/pow(e,2);
           res[coupl_hbasistrip_dCw][coupl_warsaw_cHbx]=(vev_lam)*1.0;
-          res[coupl_hbasistrip_dCw][coupl_warsaw_cHWB]=(vev_lam)*3.0*pow(e,2)/sw;
+          // res[coupl_hbasistrip_dCw][coupl_warsaw_cHWB]=(vev_lam)*3.0*pow(e,2)/sw;
+          res[coupl_hbasistrip_dCw][coupl_warsaw_cHWB]=(vev_lam)*(3.0*sqrt(cw))/sqrt(sw);
           res[coupl_hbasistrip_dCw][coupl_warsaw_cHD]=(vev_lam)*(-(1.0/4.0)+(3.0*cw)/(4.0*sw));
-          res[coupl_hbasistrip_Cww][coupl_warsaw_cHW]=(vev_lam)*(4.0*sw)/pow(e,2);
-          res[coupl_hbasistrip_Cwbx][coupl_warsaw_cHD]=(vev_lam)*-(pow(MW,2.0)/(2.0*pow(e,2)*pow(MZ,2)*(cw-sw)))*(1-2*sw);
-          res[coupl_hbasistrip_Cwbx][coupl_warsaw_cHWB]=(vev_lam)*-(pow(MW,2.0)/(2.0*pow(e,2)*pow(MZ,2)*(cw-sw))) * (4.0*(pow(e,2)-(pow(sw,3.0/2.0)/sqrt(cw))));
+          // res[coupl_hbasis_Cww][coupl_warsaw_cHW]=(vev_lam)*1.0;
+          res[coupl_hbasistrip_Cww][coupl_warsaw_cHW]=(vev_lam)*(4.0*sw)/pow(e,2);          
+          // res[coupl_hbasistrip_Cwbx][coupl_warsaw_cHD]=(vev_lam)*-(pow(MW,2.0)/(2.0*pow(e,2)*pow(MZ,2)*(cw-sw)))*(1-2*sw);
+          // res[coupl_hbasistrip_Cwbx][coupl_warsaw_cHWB]=(vev_lam)*-(pow(MW,2.0)/(2.0*pow(e,2)*pow(MZ,2)*(cw-sw))) * (4.0*(pow(e,2)-(pow(sw,3.0/2.0)/sqrt(cw))));
+          res[coupl_hbasistrip_Cwbx][coupl_warsaw_cHWB]=(vev_lam)*-2.0*(sqrt(sw*cw)/pow(e,2));
+          res[coupl_hbasistrip_Cwbx][coupl_warsaw_cHD]=(vev_lam)*-cw/(2*pow(e,2));
           res[coupl_hbasistrip_tCww][coupl_warsaw_tcHW]=(vev_lam)*4.0*sw/pow(e,2);
           res[coupl_hbasistrip_Cza][coupl_warsaw_cHW]=(vev_lam)*(4.0*cw*sw)/pow(e,2);
           res[coupl_hbasistrip_Cza][coupl_warsaw_cHWB]=(vev_lam)*-(2.0*sqrt(cw)*sqrt(sw)*(cw-sw))/(pow(e,2));
@@ -1205,8 +1219,10 @@ std::vector<std::vector<double>> JHUGenLexiconTranslator::getTranslationMatrix(
           res[coupl_hbasistrip_Caa][coupl_warsaw_cHW]=(vev_lam)*(4.0*sw)/(pow(e,2));
           res[coupl_hbasistrip_Caa][coupl_warsaw_cHWB]=(vev_lam)*-(4.0*sqrt(cw)*sqrt(sw))/(pow(e,2));
           res[coupl_hbasistrip_Caa][coupl_warsaw_cHB]=(vev_lam)*(4.0*cw)/(pow(e,2));
-          res[coupl_hbasistrip_Cabx][coupl_warsaw_cHWB]=(vev_lam)*(4.0*cw*pow(e,2)-2.0*sqrt(sw)*sqrt(cw))/(pow(e,2)*(sw-cw));
-          res[coupl_hbasistrip_Cabx][coupl_warsaw_cHD]=(vev_lam)* (1.0-3.0*sw+2.0*pow(sw,2.0))/(pow(e,2)*(sw-cw));
+          // res[coupl_hbasistrip_Cabx][coupl_warsaw_cHWB]=(vev_lam)*(4.0*cw*pow(e,2)-2.0*sqrt(sw)*sqrt(cw))/(pow(e,2)*(sw-cw));
+          // res[coupl_hbasistrip_Cabx][coupl_warsaw_cHD]=(vev_lam)* (1.0-3.0*sw+2.0*pow(sw,2.0))/(pow(e,2)*(sw-cw));
+          res[coupl_hbasistrip_Cabx][coupl_warsaw_cHWB]=(vev_lam)*(-2.0*sqrt(sw)*sqrt(cw))/(pow(e,2));
+          res[coupl_hbasistrip_Cabx][coupl_warsaw_cHD]=(vev_lam)* (-cw/pow(e,2));
           res[coupl_hbasistrip_tCaa][coupl_warsaw_tcHW]=(vev_lam)*(4.0*sw)/pow(e,2);
           res[coupl_hbasistrip_tCaa][coupl_warsaw_tcHWB]=(vev_lam)*-(4.0*sqrt(cw)*sqrt(sw))/pow(e,2);
           res[coupl_hbasistrip_tCaa][coupl_warsaw_tcHB]=(vev_lam)*(4.0*cw)/pow(e,2);
@@ -1223,21 +1239,24 @@ std::vector<std::vector<double>> JHUGenLexiconTranslator::getTranslationMatrix(
         else{
           res.assign(nHiggsBasis_CouplingTypes, std::vector<double>(nWarsawBasis_CouplingTypes, 0));
           res[coupl_hbasis_dCz][coupl_warsaw_cHbx]=(vev_lam)*1.0;
-          res[coupl_hbasis_dCz][coupl_warsaw_cHWB]=(vev_lam)*3.0*pow(e,2)/sw;
+          res[coupl_hbasis_dCz][coupl_warsaw_cHWB]=(vev_lam)*3.0*sqrt(cw)/sqrt(sw);
           res[coupl_hbasis_dCz][coupl_warsaw_cHD]=(vev_lam)*(-(1.0/4.0)+(3.0*cw)/(4.0*sw));
           res[coupl_hbasis_Czz][coupl_warsaw_cHW]=(vev_lam)*(4.0*pow(cw,2)*sw)/pow(e,2);
           res[coupl_hbasis_Czz][coupl_warsaw_cHWB]=(vev_lam)*(4.0*pow(cw,3.0/2.0)*pow(sw,3.0/2.0))/pow(e,2);
           res[coupl_hbasis_Czz][coupl_warsaw_cHB]=(vev_lam)*(4.0*pow(sw,2)*cw)/pow(e,2);
-          res[coupl_hbasis_Czbx][coupl_warsaw_cHWB]=(vev_lam)*-2.0;
+          res[coupl_hbasis_Czbx][coupl_warsaw_cHWB]=(vev_lam)*-2.0*(sqrt(sw*cw)/(pow(e,2)));
           res[coupl_hbasis_Czbx][coupl_warsaw_cHD]=(vev_lam)*(sw-cw)/(2.0*pow(e,2));
           res[coupl_hbasis_tCzz][coupl_warsaw_tcHB]=(vev_lam)*(4.0*cw*pow(sw,2))/pow(e,2);
           res[coupl_hbasis_tCzz][coupl_warsaw_tcHW]=(vev_lam)*(4.0*pow(cw,2)*sw)/pow(e,2);
           res[coupl_hbasis_tCzz][coupl_warsaw_tcHWB]=(vev_lam)*(4.0*pow(cw,3.0/2.0)*pow(sw,3.0/2.0))/pow(e,2);
           res[coupl_hbasis_dCw][coupl_warsaw_cHbx]=(vev_lam)*1.0;
-          res[coupl_hbasis_dCw][coupl_warsaw_cHWB]=(vev_lam)*(3.0*pow(e,2))/sw;
+          // res[coupl_hbasis_dCw][coupl_warsaw_cHWB]=(vev_lam)*(3.0*pow(e,2))/sw;
+          res[coupl_hbasis_dCw][coupl_warsaw_cHWB]=(vev_lam)*(3.0*sqrt(cw))/sqrt(sw);
           res[coupl_hbasis_dCw][coupl_warsaw_cHD]=(vev_lam)*(-(1.0/4.0)+(3.0*cw)/(4.0*sw));
-          res[coupl_hbasis_Cww][coupl_warsaw_cHW]=(vev_lam)*1.0;
-          res[coupl_hbasis_Cwbx][coupl_warsaw_cHB]=(vev_lam)*-2.0;
+          // res[coupl_hbasis_Cww][coupl_warsaw_cHW]=(vev_lam)*1.0;
+          res[coupl_hbasis_Cww][coupl_warsaw_cHW]=(vev_lam)*(4.0*sw)/pow(e,2);
+          //res[coupl_hbasis_Cwbx][coupl_warsaw_cHB]=(vev_lam)*-2.0;
+          res[coupl_hbasis_Cwbx][coupl_warsaw_cHWB]=(vev_lam)*-2.0*(sqrt(sw*cw)/pow(e,2));
           res[coupl_hbasis_Cwbx][coupl_warsaw_cHD]=(vev_lam)*-cw/(2*pow(e,2));
           res[coupl_hbasis_tCww][coupl_warsaw_tcHW]=(vev_lam)*4.0*sw/pow(e,2);
           res[coupl_hbasis_Cza][coupl_warsaw_cHW]=(vev_lam)*(4.0*cw*sw)/pow(e,2);
@@ -1249,8 +1268,10 @@ std::vector<std::vector<double>> JHUGenLexiconTranslator::getTranslationMatrix(
           res[coupl_hbasis_Caa][coupl_warsaw_cHW]=(vev_lam)*(4.0*sw)/(pow(e,2));
           res[coupl_hbasis_Caa][coupl_warsaw_cHWB]=(vev_lam)*-(4.0*sqrt(cw)*sqrt(sw))/(pow(e,2));
           res[coupl_hbasis_Caa][coupl_warsaw_cHB]=(vev_lam)*(4.0*cw)/(pow(e,2));
-          res[coupl_hbasis_Cabx][coupl_warsaw_cHWB]=(vev_lam)*(4.0*cw*pow(e,2)-2.0*sqrt(sw)*sqrt(cw))/(pow(e,2)*(cw-sw));
-          res[coupl_hbasis_Cabx][coupl_warsaw_cHD]=(vev_lam)* (1.0-3.0*sw+2.0*pow(sw,2.0))/(pow(e,2)*(cw-sw));
+          // res[coupl_hbasis_Cabx][coupl_warsaw_cHWB]=(vev_lam)*(4.0*cw*pow(e,2)-2.0*sqrt(sw)*sqrt(cw))/(pow(e,2)*(sw-cw));
+          // res[coupl_hbasis_Cabx][coupl_warsaw_cHD]=(vev_lam)* (1.0-3.0*sw+2.0*pow(sw,2.0))/(pow(e,2)*(sw-cw));
+          res[coupl_hbasis_Cabx][coupl_warsaw_cHWB]=(vev_lam)*(-2.0*sqrt(sw)*sqrt(cw))/(pow(e,2));
+          res[coupl_hbasis_Cabx][coupl_warsaw_cHD]=(vev_lam)* (-cw/pow(e,2));
           res[coupl_hbasis_tCaa][coupl_warsaw_tcHW]=(vev_lam)*(4.0*sw)/pow(e,2);
           res[coupl_hbasis_tCaa][coupl_warsaw_tcHWB]=(vev_lam)*-(4.0*sqrt(cw)*sqrt(sw))/pow(e,2);
           res[coupl_hbasis_tCaa][coupl_warsaw_tcHB]=(vev_lam)*(4.0*cw)/pow(e,2);
@@ -1271,8 +1292,9 @@ std::vector<std::vector<double>> JHUGenLexiconTranslator::getTranslationMatrix(
           res[coupl_hbasistrip_tCzz][coupl_warsaw_tcHW]=(vev_lam)*(4.0*pow(cw,2)*sw)/pow(e,2);
           res[coupl_hbasistrip_tCzz][coupl_warsaw_tcHWB]=(vev_lam)*(4.0*pow(cw,3.0/2.0)*pow(sw,3.0/2.0))/pow(e,2);
           res[coupl_hbasistrip_dCw][coupl_warsaw_cHbx]=(vev_lam)*1.0;
-          res[coupl_hbasistrip_dCw][coupl_warsaw_cHWB]=(vev_lam)*(sqrt(sw)*sqrt(cw))/(cw-sw);
-          res[coupl_hbasistrip_dCw][coupl_warsaw_cHD]=(vev_lam)*(sw/(4.0*(cw-sw))-2.0/(4.0*(cw-sw)));
+          res[coupl_hbasistrip_dCw][coupl_warsaw_cHWB]=(vev_lam)*-4.0*(sqrt(sw)*sqrt(cw))/(cw-sw); // Adjusted to sync with Lexicon (Factor of 4)
+          // res[coupl_hbasistrip_dCw][coupl_warsaw_cHD]=(vev_lam)*(sw/(4.0*(cw-sw))-2.0/(4.0*(cw-sw)));
+          res[coupl_hbasistrip_dCw][coupl_warsaw_cHD]=(vev_lam)*(sw/(4.0*(cw-sw))-5.0*cw/(4.0*(cw-sw)));
           res[coupl_hbasistrip_Cww][coupl_warsaw_cHW]=(vev_lam)*(4.0*sw)/pow(e,2);
           res[coupl_hbasistrip_Cwbx][coupl_warsaw_cHD]=(vev_lam)*(pow(MW,2)*sw)/(2.0*pow(e,2)*pow(MZ,2)*(cw-sw));          
 	  res[coupl_hbasistrip_Cwbx][coupl_warsaw_cHWB]=(vev_lam)*(2.0*pow(sw,3.0/2.0)*pow(MW,2))/(sqrt(cw)*(cw-sw)*pow(e,2)*pow(MZ,2));
@@ -1286,8 +1308,8 @@ std::vector<std::vector<double>> JHUGenLexiconTranslator::getTranslationMatrix(
           res[coupl_hbasistrip_Caa][coupl_warsaw_cHW]=(vev_lam)*(4.0*sw)/(pow(e,2));
           res[coupl_hbasistrip_Caa][coupl_warsaw_cHWB]=(vev_lam)*-(4.0*sqrt(cw)*sqrt(sw))/(pow(e,2));
           res[coupl_hbasistrip_Caa][coupl_warsaw_cHB]=(vev_lam)*(4.0*cw)/(pow(e,2));
-          res[coupl_hbasistrip_Cabx][coupl_warsaw_cHWB]=(vev_lam)*(-2.0*sqrt(sw)*sqrt(cw))/(pow(e,2)*(cw-sw));
-          res[coupl_hbasistrip_Cabx][coupl_warsaw_cHD]=(vev_lam)* (-cw*sw)/(pow(e,2)*(cw-sw));
+          res[coupl_hbasistrip_Cabx][coupl_warsaw_cHWB]=-(vev_lam)*(-2.0*sqrt(sw)*sqrt(cw))/(pow(e,2)*(cw-sw)); // Switched sign to match rosetta
+          res[coupl_hbasistrip_Cabx][coupl_warsaw_cHD]=-(vev_lam)* (-cw*sw)/(pow(e,2)*(cw-sw)); // Switched sign to match rosetta
           res[coupl_hbasistrip_tCaa][coupl_warsaw_tcHW]=(vev_lam)*(4.0*sw)/pow(e,2);
           res[coupl_hbasistrip_tCaa][coupl_warsaw_tcHWB]=(vev_lam)*-(4.0*sqrt(cw)*sqrt(sw))/pow(e,2);
           res[coupl_hbasistrip_tCaa][coupl_warsaw_tcHB]=(vev_lam)*(4.0*cw)/pow(e,2);
@@ -1313,8 +1335,9 @@ std::vector<std::vector<double>> JHUGenLexiconTranslator::getTranslationMatrix(
           res[coupl_hbasis_tCzz][coupl_warsaw_tcHW]=(vev_lam)*(4.0*pow(cw,2)*sw)/pow(e,2);
           res[coupl_hbasis_tCzz][coupl_warsaw_tcHWB]=(vev_lam)*(4.0*pow(cw,3.0/2.0)*pow(sw,3.0/2.0))/pow(e,2);
           res[coupl_hbasis_dCw][coupl_warsaw_cHbx]=(vev_lam)*1.0;
-          res[coupl_hbasis_dCw][coupl_warsaw_cHWB]=(vev_lam)*(sqrt(sw)*sqrt(cw))/(cw-sw);
-          res[coupl_hbasis_dCw][coupl_warsaw_cHD]=(vev_lam)*(sw/(4.0*(cw-sw))-2.0/(4.0*(cw-sw)));
+          res[coupl_hbasis_dCw][coupl_warsaw_cHWB]=(vev_lam)*-4.0*(sqrt(sw)*sqrt(cw))/(cw-sw); // Adjusted to sync with Lexicon (Factor of 4)
+          // res[coupl_hbasis_dCw][coupl_warsaw_cHD]=(vev_lam)*(sw/(4.0*(cw-sw))-2.0/(4.0*(cw-sw)));
+          res[coupl_hbasis_dCw][coupl_warsaw_cHD]=(vev_lam)*(sw/(4.0*(cw-sw))-5.0*cw/(4.0*(cw-sw)));
           res[coupl_hbasis_Cww][coupl_warsaw_cHW]=(vev_lam)*(4.0*sw)/pow(e,2);
           res[coupl_hbasis_Cwbx][coupl_warsaw_cHD]=(vev_lam)*(pow(MW,2)*sw)/(2.0*pow(e,2)*pow(MZ,2)*(cw-sw));
           res[coupl_hbasis_Cwbx][coupl_warsaw_cHWB]=(vev_lam)*(2.0*pow(sw,3.0/2.0)*pow(MW,2))/(sqrt(cw)*(cw-sw)*pow(e,2)*pow(MZ,2));
@@ -1328,8 +1351,8 @@ std::vector<std::vector<double>> JHUGenLexiconTranslator::getTranslationMatrix(
           res[coupl_hbasis_Caa][coupl_warsaw_cHW]=(vev_lam)*(4.0*sw)/(pow(e,2));
           res[coupl_hbasis_Caa][coupl_warsaw_cHWB]=(vev_lam)*-(4.0*sqrt(cw)*sqrt(sw))/(pow(e,2));
           res[coupl_hbasis_Caa][coupl_warsaw_cHB]=(vev_lam)*(4.0*cw)/(pow(e,2));
-          res[coupl_hbasis_Cabx][coupl_warsaw_cHWB]=(vev_lam)*(-2.0*sqrt(sw)*sqrt(cw))/(pow(e,2)*(cw-sw));
-          res[coupl_hbasis_Cabx][coupl_warsaw_cHD]=(vev_lam)* (-cw*sw)/(pow(e,2)*(cw-sw));
+          res[coupl_hbasis_Cabx][coupl_warsaw_cHWB]=-(vev_lam)*(-2.0*sqrt(sw)*sqrt(cw))/(pow(e,2)*(cw-sw)); // Switched sign to match rosetta
+          res[coupl_hbasis_Cabx][coupl_warsaw_cHD]=-(vev_lam)* (-cw*sw)/(pow(e,2)*(cw-sw)); // Switched sign to match rosetta
           res[coupl_hbasis_tCaa][coupl_warsaw_tcHW]=(vev_lam)*(4.0*sw)/pow(e,2);
           res[coupl_hbasis_tCaa][coupl_warsaw_tcHWB]=(vev_lam)*-(4.0*sqrt(cw)*sqrt(sw))/pow(e,2);
           res[coupl_hbasis_tCaa][coupl_warsaw_tcHB]=(vev_lam)*(4.0*cw)/pow(e,2);
@@ -1343,12 +1366,15 @@ std::vector<std::vector<double>> JHUGenLexiconTranslator::getTranslationMatrix(
         if (include_triple_quartic_gauge){
           res.assign(nEFT_HiggsBasis_Include_Triple_CouplingTypes, std::vector<double>(nWarsawBasis_CouplingTypes, 0));
           res[coupl_efthbasistrip_dCz][coupl_warsaw_cHbx]=(vev_lam)*1.0;
-          res[coupl_efthbasistrip_dCz][coupl_warsaw_cHWB]=(vev_lam)*3.0*pow(e,2)/sw;
+          // res[coupl_efthbasistrip_dCz][coupl_warsaw_cHWB]=(vev_lam)*3.0*pow(e,2)/sw;
+          res[coupl_efthbasistrip_dCz][coupl_warsaw_cHWB]=(vev_lam)*3.0*sqrt(cw)/sqrt(sw);
           res[coupl_efthbasistrip_dCz][coupl_warsaw_cHD]=(vev_lam)*(-(1.0/4.0)+(3.0*cw)/(4.0*sw));
           res[coupl_efthbasistrip_Czz][coupl_warsaw_cHW]=(vev_lam)*(4.0*pow(cw,2)*sw)/pow(e,2);
           res[coupl_efthbasistrip_Czz][coupl_warsaw_cHWB]=(vev_lam)*(4.0*pow(cw,3.0/2.0)*pow(sw,3.0/2.0))/pow(e,2);
           res[coupl_efthbasistrip_Czz][coupl_warsaw_cHB]=(vev_lam)*(4.0*pow(sw,2)*cw)/pow(e,2);
-          res[coupl_efthbasistrip_Czbx][coupl_warsaw_cHWB]=(vev_lam)*-2.0;
+          // res[coupl_efthbasis_Czbx][coupl_warsaw_cHWB]=(vev_lam)*-2.0*(sqrt(sw)/(pow(e,2)));
+          // res[coupl_efthbasis_Czbx][coupl_warsaw_cHD]=(vev_lam)*(sw-cw)/(2.0*sqrt(cw)*pow(e,2));
+          res[coupl_efthbasistrip_Czbx][coupl_warsaw_cHWB]=(vev_lam)*-2.0*(sqrt(sw*cw)/(pow(e,2)));
           res[coupl_efthbasistrip_Czbx][coupl_warsaw_cHD]=(vev_lam)*(sw-cw)/(2.0*pow(e,2));
           res[coupl_efthbasistrip_tCzz][coupl_warsaw_tcHB]=(vev_lam)*(4.0*cw*pow(sw,2))/pow(e,2);
           res[coupl_efthbasistrip_tCzz][coupl_warsaw_tcHW]=(vev_lam)*(4.0*pow(cw,2)*sw)/pow(e,2);
@@ -1383,8 +1409,10 @@ std::vector<std::vector<double>> JHUGenLexiconTranslator::getTranslationMatrix(
           res[coupl_efthbasis_Czz][coupl_warsaw_cHW]=(vev_lam)*(4.0*pow(cw,2)*sw)/pow(e,2);
           res[coupl_efthbasis_Czz][coupl_warsaw_cHWB]=(vev_lam)*(4.0*pow(cw,3.0/2.0)*pow(sw,3.0/2.0))/pow(e,2);
           res[coupl_efthbasis_Czz][coupl_warsaw_cHB]=(vev_lam)*(4.0*pow(sw,2)*cw)/pow(e,2);
-          res[coupl_efthbasis_Czbx][coupl_warsaw_cHWB]=(vev_lam)*-2.0*(sqrt(sw)/(pow(e,2)));
-          res[coupl_efthbasis_Czbx][coupl_warsaw_cHD]=(vev_lam)*(sw-cw)/(2.0*sqrt(cw)*pow(e,2));
+          // res[coupl_efthbasis_Czbx][coupl_warsaw_cHWB]=(vev_lam)*-2.0*(sqrt(sw)/(pow(e,2)));
+          // res[coupl_efthbasis_Czbx][coupl_warsaw_cHD]=(vev_lam)*(sw-cw)/(2.0*sqrt(cw)*pow(e,2));
+          res[coupl_efthbasis_Czbx][coupl_warsaw_cHWB]=(vev_lam)*-2.0*(sqrt(sw*cw)/(pow(e,2)));
+          res[coupl_efthbasis_Czbx][coupl_warsaw_cHD]=(vev_lam)*(sw-cw)/(2.0*pow(e,2));
           res[coupl_efthbasis_tCzz][coupl_warsaw_tcHB]=(vev_lam)*(4.0*cw*pow(sw,2))/pow(e,2);
           res[coupl_efthbasis_tCzz][coupl_warsaw_tcHW]=(vev_lam)*(4.0*pow(cw,2)*sw)/pow(e,2);
           res[coupl_efthbasis_tCzz][coupl_warsaw_tcHWB]=(vev_lam)*(4.0*pow(cw,3.0/2.0)*pow(sw,3.0/2.0))/pow(e,2);
@@ -1472,12 +1500,12 @@ std::vector<std::vector<double>> JHUGenLexiconTranslator::getTranslationMatrix(
           res.assign(nAmplitude_JHUGen_Include_Triple_CouplingTypes, std::vector<double>(nWarsawBasis_CouplingTypes, 0));
           if (!TQG_only){
             res[coupl_ampjhutrip_ghz1][coupl_warsaw_cHbx]=(vev_lam)*2.0;
-            res[coupl_ampjhutrip_ghz1][coupl_warsaw_cHWB]=(vev_lam)*6.0*pow(e,2)/sw;
+            res[coupl_ampjhutrip_ghz1][coupl_warsaw_cHWB]=(vev_lam)*6.0*sqrt(cw)/sqrt(sw);
             res[coupl_ampjhutrip_ghz1][coupl_warsaw_cHD]=(vev_lam)*(-(2.0/4.0)+(6.0*cw)/(4.0*sw));
             res[coupl_ampjhutrip_ghz2][coupl_warsaw_cHB]=(vev_lam)*-2.0*sw;
             res[coupl_ampjhutrip_ghz2][coupl_warsaw_cHW]=(vev_lam)*-2.0*cw;
             res[coupl_ampjhutrip_ghz2][coupl_warsaw_cHWB]=(vev_lam)*-2.0*sqrt(sw*cw);
-            res[coupl_ampjhutrip_ghz1_prime2][coupl_warsaw_cHWB]=(vev_lam)*-(2.0*pow(e,2))/(sw);
+            res[coupl_ampjhutrip_ghz1_prime2][coupl_warsaw_cHWB]=(vev_lam)*-2.0*sqrt(cw)/sqrt(sw);
             res[coupl_ampjhutrip_ghz1_prime2][coupl_warsaw_cHD]=(vev_lam)*(1.0-1.0/(2.0*sw));
             res[coupl_ampjhutrip_ghz4][coupl_warsaw_tcHB]=(vev_lam)*-2.0*sw;
             res[coupl_ampjhutrip_ghz4][coupl_warsaw_tcHW]=(vev_lam)*-2.0*cw;
@@ -1526,12 +1554,14 @@ std::vector<std::vector<double>> JHUGenLexiconTranslator::getTranslationMatrix(
         else{
           res.assign(nAmplitude_JHUGen_CouplingTypes, std::vector<double>(nWarsawBasis_CouplingTypes, 0));
           res[coupl_ampjhu_ghz1][coupl_warsaw_cHbx]=(vev_lam)*2.0;
-          res[coupl_ampjhu_ghz1][coupl_warsaw_cHWB]=(vev_lam)*6.0*pow(e,2)/sw;
+          // res[coupl_ampjhu_ghz1][coupl_warsaw_cHWB]=(vev_lam)*6.0*pow(e,2)/sw;
+          res[coupl_ampjhu_ghz1][coupl_warsaw_cHWB]=(vev_lam)*6.0*sqrt(cw)/sqrt(sw);
           res[coupl_ampjhu_ghz1][coupl_warsaw_cHD]=(vev_lam)*(-(2.0/4.0)+(6.0*cw)/(4.0*sw));
           res[coupl_ampjhu_ghz2][coupl_warsaw_cHB]=(vev_lam)*-2.0*sw;
           res[coupl_ampjhu_ghz2][coupl_warsaw_cHW]=(vev_lam)*-2.0*cw;
           res[coupl_ampjhu_ghz2][coupl_warsaw_cHWB]=(vev_lam)*-2.0*sqrt(sw*cw);
-          res[coupl_ampjhu_ghz1_prime2][coupl_warsaw_cHWB]=(vev_lam)*-(2.0*pow(e,2))/(sw);
+          // res[coupl_ampjhu_ghz1_prime2][coupl_warsaw_cHWB]=(vev_lam)*-(2.0*pow(e,2))/(sw);
+          res[coupl_ampjhu_ghz1_prime2][coupl_warsaw_cHWB]=(vev_lam)*-2.0*sqrt(cw)/sqrt(sw);
           res[coupl_ampjhu_ghz1_prime2][coupl_warsaw_cHD]=(vev_lam)*(1.0-1.0/(2.0*sw));
           res[coupl_ampjhu_ghz4][coupl_warsaw_tcHB]=(vev_lam)*-2.0*sw;
           res[coupl_ampjhu_ghz4][coupl_warsaw_tcHW]=(vev_lam)*-2.0*cw;
@@ -1576,9 +1606,9 @@ std::vector<std::vector<double>> JHUGenLexiconTranslator::getTranslationMatrix(
             res[coupl_ampjhutrip_ghz4][coupl_warsaw_tcHWB]=(vev_lam)*-2.0*sqrt(sw*cw);
             res[coupl_ampjhutrip_ghw1][coupl_warsaw_cHbx]=(vev_lam)*(4.0*(cw-sw))/(2.0*(cw-sw));
             res[coupl_ampjhutrip_ghw1][coupl_warsaw_cHWB]=(vev_lam)*(4.0*sqrt(cw)*sqrt(sw))/(2.0*(cw-sw));
-            res[coupl_ampjhutrip_ghw1][coupl_warsaw_cHD]=(vev_lam)*(-sw-2.0*cw)/(2.0*(cw-sw));
-            res[coupl_ampjhutrip_ghw1_prime2][coupl_warsaw_cHWB]=(vev_lam)*(2.0*sqrt(sw)*pow(MW,2))/(sqrt(cw)*(cw-sw)*pow(MZ,2));
-            res[coupl_ampjhutrip_ghw1_prime2][coupl_warsaw_cHD]=(vev_lam)*(pow(MW,2))/(2.0*pow(MZ,2)*(cw-sw));
+            res[coupl_ampjhutrip_ghw1][coupl_warsaw_cHD]=(vev_lam)*(-(2.0/4.0)+(6.0*cw)/(4.0*sw));
+            res[coupl_ampjhutrip_ghw1_prime2][coupl_warsaw_cHWB]=(vev_lam)*-(pow(MW,2)/(2.0*pow(MZ,2)*sw*(1-2.0*sw))) * 4.0*(pow(e,2)-(pow(sw,3.0/2.0)/sqrt(cw)));
+            res[coupl_ampjhutrip_ghw1_prime2][coupl_warsaw_cHD]=(vev_lam)*-(pow(MW,2)/(2.0*pow(MZ,2)*sw*(1-2.0*sw)))*(1-2.0*sw);
             res[coupl_ampjhutrip_ghw2][coupl_warsaw_cHW]=(vev_lam)*-2.0;
             res[coupl_ampjhutrip_ghw4][coupl_warsaw_tcHW]=(vev_lam)*-2.0;
             res[coupl_ampjhutrip_ghzgs2][coupl_warsaw_cHW]=(vev_lam)*-2.0*sqrt(cw*sw);
@@ -1626,11 +1656,12 @@ std::vector<std::vector<double>> JHUGenLexiconTranslator::getTranslationMatrix(
           res[coupl_ampjhu_ghz4][coupl_warsaw_tcHB]=(vev_lam)*-2.0*sw;
           res[coupl_ampjhu_ghz4][coupl_warsaw_tcHW]=(vev_lam)*-2.0*cw;
           res[coupl_ampjhu_ghz4][coupl_warsaw_tcHWB]=(vev_lam)*-2.0*sqrt(sw*cw);
-          res[coupl_ampjhu_ghw1][coupl_warsaw_cHbx]=(vev_lam)*(4.0*(cw-sw))/(2.0*cw-sw);
-          res[coupl_ampjhu_ghw1][coupl_warsaw_cHWB]=(vev_lam)*(4.0*sqrt(cw)*sqrt(cw))/(2.0*(cw-sw));
-          res[coupl_ampjhu_ghw1][coupl_warsaw_cHD]=(vev_lam)*(sw-2.0*cw)/(2.0*(cw-sw));
-          res[coupl_ampjhu_ghw1_prime2][coupl_warsaw_cHWB]=(vev_lam)*(2.0*sqrt(sw)*pow(MW,2))/(sqrt(cw)*(cw-sw)*pow(MZ,2));
-          res[coupl_ampjhu_ghw1_prime2][coupl_warsaw_cHD]=(vev_lam)*(pow(MW,2))/(2.0*pow(MZ,2)*(cw-sw));
+          res[coupl_ampjhu_ghw1][coupl_warsaw_cHbx]=(vev_lam)*(4.0*(cw-sw))/(2.0*(cw-sw));
+          res[coupl_ampjhu_ghw1][coupl_warsaw_cHWB]=(vev_lam)*(4.0*sqrt(cw)*sqrt(sw))/(2.0*(cw-sw));
+          // res[coupl_ampjhu_ghw1][coupl_warsaw_cHD]=(vev_lam)*(sw-2.0*cw)/(2.0*(cw-sw));
+          res[coupl_ampjhu_ghw1][coupl_warsaw_cHD]=(vev_lam)*(-(2.0/4.0)+(6.0*cw)/(4.0*sw));
+          res[coupl_ampjhu_ghw1_prime2][coupl_warsaw_cHWB]=(vev_lam)*-(pow(MW,2)/(2.0*pow(MZ,2)*sw*(1-2.0*sw))) * 4.0*(pow(e,2)-(pow(sw,3.0/2.0)/sqrt(cw)));
+          res[coupl_ampjhu_ghw1_prime2][coupl_warsaw_cHD]=(vev_lam)*-(pow(MW,2)/(2.0*pow(MZ,2)*sw*(1-2.0*sw)))*(1-2.0*sw);
           res[coupl_ampjhu_ghw2][coupl_warsaw_cHW]=(vev_lam)*-2.0;
           res[coupl_ampjhu_ghw4][coupl_warsaw_tcHW]=(vev_lam)*-2.0;
           res[coupl_ampjhu_ghzgs2][coupl_warsaw_cHW]=(vev_lam)*-2.0*sqrt(cw*sw);
@@ -1657,12 +1688,14 @@ std::vector<std::vector<double>> JHUGenLexiconTranslator::getTranslationMatrix(
         if (include_triple_quartic_gauge){
           res.assign(nEFT_JHUGen_Include_Triple_CouplingTypes, std::vector<double>(nWarsawBasis_CouplingTypes, 0));
           res[coupl_eftjhutrip_ghz1][coupl_warsaw_cHbx]=(vev_lam)*2.0;
-          res[coupl_eftjhutrip_ghz1][coupl_warsaw_cHWB]=(vev_lam)*6.0*pow(e,2)/sw;
+          // res[coupl_eftjhutrip_ghz1][coupl_warsaw_cHWB]=(vev_lam)*6.0*pow(e,2)/sw;
+          res[coupl_eftjhutrip_ghz1][coupl_warsaw_cHWB]=(vev_lam)*6.0*sqrt(cw)/sqrt(sw);
           res[coupl_eftjhutrip_ghz1][coupl_warsaw_cHD]=(vev_lam)*(-(2.0/4.0)+(6.0*cw)/(4.0*sw));
           res[coupl_eftjhutrip_ghz2][coupl_warsaw_cHB]=(vev_lam)*-2.0*sw;
           res[coupl_eftjhutrip_ghz2][coupl_warsaw_cHW]=(vev_lam)*-2.0*cw;
           res[coupl_eftjhutrip_ghz2][coupl_warsaw_cHWB]=(vev_lam)*-2.0*sqrt(sw*cw);
-          res[coupl_eftjhutrip_ghz1_prime2][coupl_warsaw_cHWB]=(vev_lam)*-(2.0*pow(e,2))/(sw);
+          // res[coupl_eftjhutrip_ghz1_prime2][coupl_warsaw_cHWB]=(vev_lam)*-(2.0*pow(e,2))/(sw);
+          res[coupl_eftjhutrip_ghz1_prime2][coupl_warsaw_cHWB]=(vev_lam)*-2.0*sqrt(cw)/sqrt(sw);
           res[coupl_eftjhutrip_ghz1_prime2][coupl_warsaw_cHD]=(vev_lam)*(1.0-1.0/(2.0*sw));
           res[coupl_eftjhutrip_ghz4][coupl_warsaw_tcHB]=(vev_lam)*-2.0*sw;
           res[coupl_eftjhutrip_ghz4][coupl_warsaw_tcHW]=(vev_lam)*-2.0*cw;
@@ -1681,7 +1714,7 @@ std::vector<std::vector<double>> JHUGenLexiconTranslator::getTranslationMatrix(
           res[coupl_eftjhutrip_ghgsgs4][coupl_warsaw_tcHB]=(vev_lam)*-2.0*cw;
           res[coupl_eftjhutrip_ghg2][coupl_warsaw_cHG]=(vev_lam)*-2.0;
           res[coupl_eftjhutrip_ghg4][coupl_warsaw_tcHG]=(vev_lam)*-2.0;
-          res[coupl_eftjhutrip_dV_Z][coupl_warsaw_cHD]=(vev_lam)*1.0/(4*sw);
+          res[coupl_eftjhutrip_dV_Z][coupl_warsaw_cHD]=(vev_lam)*1.0/(4.0*sw);
           res[coupl_eftjhutrip_dV_Z][coupl_warsaw_cHWB]=(vev_lam)*-(sqrt(cw)*pow(e,2)-2.0*pow(sw,3.0/2.0)+2.0*pow(sw,5.0/2.0))/(sqrt(cw)*sw*(sw-cw));
           res[coupl_eftjhutrip_dV_A][coupl_warsaw_cHWB]=(vev_lam)*sqrt(cw)/sqrt(sw);
           res[coupl_eftjhutrip_dP_Z][coupl_warsaw_cHD]=(vev_lam)*1.0/(4.0*sw);
@@ -1700,31 +1733,33 @@ std::vector<std::vector<double>> JHUGenLexiconTranslator::getTranslationMatrix(
 	}
         else{
           res.assign(nEFT_JHUGen_CouplingTypes, std::vector<double>(nWarsawBasis_CouplingTypes, 0));
-          res[coupl_eftjhutrip_ghz1][coupl_warsaw_cHbx]=(vev_lam)*2.0;
-          res[coupl_eftjhutrip_ghz1][coupl_warsaw_cHWB]=(vev_lam)*6.0*pow(e,2)/sw;
-          res[coupl_eftjhutrip_ghz1][coupl_warsaw_cHD]=(vev_lam)*(-(2.0/4.0)+(6.0*cw)/(4.0*sw));
-          res[coupl_eftjhutrip_ghz2][coupl_warsaw_cHB]=(vev_lam)*-2.0*sw;
-          res[coupl_eftjhutrip_ghz2][coupl_warsaw_cHW]=(vev_lam)*-2.0*cw;
-          res[coupl_eftjhutrip_ghz2][coupl_warsaw_cHWB]=(vev_lam)*-2.0*sqrt(sw*cw);
-          res[coupl_eftjhutrip_ghz1_prime2][coupl_warsaw_cHWB]=(vev_lam)*-(2.0*pow(e,2))/(sw);
-          res[coupl_eftjhutrip_ghz1_prime2][coupl_warsaw_cHD]=(vev_lam)*(1.0-1.0/(2.0*sw));
-          res[coupl_eftjhutrip_ghz4][coupl_warsaw_tcHB]=(vev_lam)*-2.0*sw;
-          res[coupl_eftjhutrip_ghz4][coupl_warsaw_tcHW]=(vev_lam)*-2.0*cw;
-          res[coupl_eftjhutrip_ghz4][coupl_warsaw_tcHWB]=(vev_lam)*-2.0*sqrt(sw*cw);
-          res[coupl_eftjhutrip_ghzgs2][coupl_warsaw_cHW]=(vev_lam)*-2.0*sqrt(cw*sw);
-          res[coupl_eftjhutrip_ghzgs2][coupl_warsaw_cHWB]=(vev_lam)*(cw-sw);
-          res[coupl_eftjhutrip_ghzgs2][coupl_warsaw_cHB]=(vev_lam)*2.0*sqrt(cw)*sqrt(sw);
-          res[coupl_eftjhutrip_ghzgs4][coupl_warsaw_tcHW]=(vev_lam)*-2.0*sqrt(cw*sw);
-          res[coupl_eftjhutrip_ghzgs4][coupl_warsaw_tcHWB]=(vev_lam)*(cw-sw);
-          res[coupl_eftjhutrip_ghzgs4][coupl_warsaw_tcHB]=(vev_lam)*2.0*sqrt(cw)*sqrt(sw);
-          res[coupl_eftjhutrip_ghgsgs2][coupl_warsaw_cHW]=(vev_lam)*-2.0*sw;
-          res[coupl_eftjhutrip_ghgsgs2][coupl_warsaw_cHWB]=(vev_lam)*2.0*sqrt(cw*sw);
-          res[coupl_eftjhutrip_ghgsgs2][coupl_warsaw_cHB]=(vev_lam)*-2.0*cw;
-          res[coupl_eftjhutrip_ghgsgs4][coupl_warsaw_tcHW]=(vev_lam)*-2.0*sw;
-          res[coupl_eftjhutrip_ghgsgs4][coupl_warsaw_tcHWB]=(vev_lam)*2.0*sqrt(cw*sw);
-          res[coupl_eftjhutrip_ghgsgs4][coupl_warsaw_tcHB]=(vev_lam)*-2.0*cw;
-          res[coupl_eftjhutrip_ghg2][coupl_warsaw_cHG]=(vev_lam)*-2.0;
-          res[coupl_eftjhutrip_ghg4][coupl_warsaw_tcHG]=(vev_lam)*-2.0;	
+          res[coupl_eftjhu_ghz1][coupl_warsaw_cHbx]=(vev_lam)*2.0;
+          // res[coupl_eftjhu_ghz1][coupl_warsaw_cHWB]=(vev_lam)*6.0*pow(e,2)/sw;
+          res[coupl_eftjhu_ghz1][coupl_warsaw_cHWB]=(vev_lam)*6.0*sqrt(cw)/sqrt(sw);
+          res[coupl_eftjhu_ghz1][coupl_warsaw_cHD]=(vev_lam)*(-(2.0/4.0)+(6.0*cw)/(4.0*sw));
+          res[coupl_eftjhu_ghz2][coupl_warsaw_cHB]=(vev_lam)*-2.0*sw;
+          res[coupl_eftjhu_ghz2][coupl_warsaw_cHW]=(vev_lam)*-2.0*cw;
+          res[coupl_eftjhu_ghz2][coupl_warsaw_cHWB]=(vev_lam)*-2.0*sqrt(sw*cw);
+          res[coupl_eftjhu_ghz1_prime2][coupl_warsaw_cHWB]=(vev_lam)*-2.0*sqrt(cw)/sqrt(sw);
+          res[coupl_eftjhu_ghz1_prime2][coupl_warsaw_cHD]=(vev_lam)*(1.0-1.0/(2.0*sw));
+          res[coupl_eftjhu_ghz1_prime2][coupl_warsaw_cHD]=(vev_lam)*((sw-cw)/(2.0*sw));
+          res[coupl_eftjhu_ghz4][coupl_warsaw_tcHB]=(vev_lam)*-2.0*sw;
+          res[coupl_eftjhu_ghz4][coupl_warsaw_tcHW]=(vev_lam)*-2.0*cw;
+          res[coupl_eftjhu_ghz4][coupl_warsaw_tcHWB]=(vev_lam)*-2.0*sqrt(sw*cw);
+          res[coupl_eftjhu_ghzgs2][coupl_warsaw_cHW]=(vev_lam)*-2.0*sqrt(cw*sw);
+          res[coupl_eftjhu_ghzgs2][coupl_warsaw_cHWB]=(vev_lam)*(cw-sw);
+          res[coupl_eftjhu_ghzgs2][coupl_warsaw_cHB]=(vev_lam)*2.0*sqrt(cw)*sqrt(sw);
+          res[coupl_eftjhu_ghzgs4][coupl_warsaw_tcHW]=(vev_lam)*-2.0*sqrt(cw*sw);
+          res[coupl_eftjhu_ghzgs4][coupl_warsaw_tcHWB]=(vev_lam)*(cw-sw);
+          res[coupl_eftjhu_ghzgs4][coupl_warsaw_tcHB]=(vev_lam)*2.0*sqrt(cw)*sqrt(sw);
+          res[coupl_eftjhu_ghgsgs2][coupl_warsaw_cHW]=(vev_lam)*-2.0*sw;
+          res[coupl_eftjhu_ghgsgs2][coupl_warsaw_cHWB]=(vev_lam)*2.0*sqrt(cw*sw);
+          res[coupl_eftjhu_ghgsgs2][coupl_warsaw_cHB]=(vev_lam)*-2.0*cw;
+          res[coupl_eftjhu_ghgsgs4][coupl_warsaw_tcHW]=(vev_lam)*-2.0*sw;
+          res[coupl_eftjhu_ghgsgs4][coupl_warsaw_tcHWB]=(vev_lam)*2.0*sqrt(cw*sw);
+          res[coupl_eftjhu_ghgsgs4][coupl_warsaw_tcHB]=(vev_lam)*-2.0*cw;
+          res[coupl_eftjhu_ghg2][coupl_warsaw_cHG]=(vev_lam)*-2.0;
+          res[coupl_eftjhu_ghg4][coupl_warsaw_tcHG]=(vev_lam)*-2.0;	
 	}
       }
       else{
@@ -1764,10 +1799,10 @@ std::vector<std::vector<double>> JHUGenLexiconTranslator::getTranslationMatrix(
           //res[coupl_ampjhutrip_dM_A][coupl_warsaw_tcHG]=(vev_lam)*0;
           res[coupl_eftjhutrip_dFour_Z][coupl_warsaw_tcHWB]=(vev_lam)*-(sqrt(sw)/sqrt(cw));
           res[coupl_eftjhutrip_dFour_A][coupl_warsaw_tcHWB]=(vev_lam)*sqrt(cw)/sqrt(sw);
-          res[coupl_eftjhutrip_dZZWpWm][coupl_warsaw_cHWB]=(vev_lam)*-(2*sqrt(cw))/(sqrt(sw)*(cw-sw));
+          res[coupl_eftjhutrip_dZZWpWm][coupl_warsaw_cHWB]=(vev_lam)*-(2.0*sqrt(cw))/(sqrt(sw)*(cw-sw));
           res[coupl_eftjhutrip_dZZWpWm][coupl_warsaw_cHD]=(vev_lam)*-(cw)/(2*sw*(cw-sw));
-          res[coupl_eftjhutrip_dZAWpWm][coupl_warsaw_cHWB]=(vev_lam)*1/(sw-cw);
-          res[coupl_eftjhutrip_dZAWpWm][coupl_warsaw_cHD]=(vev_lam)*sqrt(cw)/(4*sqrt(sw)*(sw-cw));
+          res[coupl_eftjhutrip_dZAWpWm][coupl_warsaw_cHWB]=(vev_lam)*1.0/(sw-cw);
+          res[coupl_eftjhutrip_dZAWpWm][coupl_warsaw_cHD]=(vev_lam)*sqrt(cw)/(4.0*sqrt(sw)*(sw-cw));
         }
         else{
 	  res.assign(nEFT_JHUGen_CouplingTypes, std::vector<double>(nWarsawBasis_CouplingTypes, 0));
